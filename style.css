@@ -1,0 +1,376 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* --- NEW: Sophisticated Background Animation --- */
+.animated-bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    /* Dark, deep blue-green gradient */
+    background: linear-gradient(135deg, #0a1f33 0%, #0d2a45 50%, #153b6b 100%);
+    
+    /* Animation: Subtle, slow movement of the background gradient */
+    background-size: 300% 300%;
+    animation: gradientShift 20s ease infinite;
+    z-index: -1;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+/* --- END Background --- */
+
+
+/* Navbar & General Section Styles */
+.navbar { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 12px 50px; /* Increased padding for wider look */
+    background: rgba(0,0,0,0.3); 
+    backdrop-filter: blur(6px); 
+    position: sticky; 
+    top: 0; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4); 
+    z-index: 10;
+}
+.navbar .logo { font-size:1.6rem; font-weight:600; letter-spacing:1px; } 
+.navbar .menu { list-style:none; display:flex; gap:20px; } 
+.navbar .menu a { color:white; text-decoration:none; font-weight:500; }
+.section { 
+    padding: 80px 50px; /* Increased padding for wider look */
+    text-align: center; 
+}
+
+/* --- Hero Section - Adjusted for Width --- */
+.hero { 
+    display: flex; 
+    flex-wrap: wrap; 
+    justify-content: space-around; /* Use space-around to push content out */
+    gap: 50px; 
+    max-width: 1400px; /* NEW: Max width for hero section */
+    margin: 0 auto;
+}
+
+.hero-left {
+    text-align: left;
+    max-width: 500px; /* Increased max width for the text block */
+    display: flex; /* Flex container for better alignment */
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero-left h2 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.hero-left p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.quick-stats-container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+/* 1. Circular Progress Bar Styling (Unchanged) */
+.progress-circle-box {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.progress-ring-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.1);
+}
+
+.progress-ring-fill {
+    fill: none;
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+    transition: stroke-dashoffset 0.5s ease-out, stroke 0.5s ease-out;
+}
+
+.progress-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.fill-percent {
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1;
+    margin: 0;
+}
+
+.progress-content small {
+    display: block;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* 2. Simple Status/Info Boxes Styling (Unchanged) */
+.quick-stats-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    flex-grow: 1;
+}
+
+.stat-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: background 0.3s;
+}
+
+.stat-item:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.stat-item span {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+.stat-item small {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.stat-icon {
+    font-size: 1.2rem;
+}
+
+/* Dustbin Animation (Unchanged) */
+.dustbin { 
+    width:200px; 
+    position:relative; 
+    animation:float 3s ease-in-out infinite alternate; 
+}
+@keyframes float { 
+    from { transform:translateY(0); } 
+    to { transform:translateY(-8px); } 
+}
+.lid { 
+    width:220px; 
+    height:25px; 
+    background:#e0e0e0; 
+    border-radius:20px 20px 0 0; 
+    margin-left:-10px; 
+    box-shadow:0 3px 8px rgba(0,0,0,0.3); 
+}
+.bin { 
+    background:#f0f0f0; 
+    height:220px; 
+    border-radius:0 0 20px 20px; 
+    overflow:hidden; 
+    position:relative; 
+    box-shadow:0 6px 12px rgba(0,0,0,0.3); 
+    display:flex; 
+    flex-wrap:wrap; 
+    align-content:flex-end; 
+    padding:2px; 
+}
+.papers { 
+    width:100%; 
+    display:flex; 
+    flex-wrap:wrap; 
+    align-content:flex-end; 
+}
+.paper { 
+    margin:2px; 
+    opacity:0; 
+    animation:fall 0.5s forwards; 
+}
+.paper.square { 
+    width:15px; 
+    height:15px; 
+    background:#27ae60; 
+}
+.paper.circle { 
+    width:15px; 
+    height:15px; 
+    background:#f39c12; 
+    border-radius:50%; 
+}
+.paper.rect { 
+    width:20px; 
+    height:10px; 
+    background:#3498db; 
+    border-radius:3px; 
+}
+@keyframes fall { 
+    to { opacity:1; } 
+}
+
+/* --- Dashboard Cards - Adjusted for Width --- */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Increased min width */
+    gap: 30px; /* Increased gap */
+    max-width: 1400px; /* NEW: Increased max width for card container */
+    margin: auto;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 12px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s, background 0.3s;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.card h3 {
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1.2rem;
+}
+
+.large-value {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin: 20px 0;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+
+/* Fill Level Card Styles (Unchanged) */
+.fill-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 250px;
+}
+
+.progress-bar-container {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    height: 150px;
+    width: 80%;
+    margin: 20px auto 0;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    width: 100%;
+    background-color: #2ecc71;
+    transition: height 0.5s ease-out, background-color 0.5s ease-out;
+    position: absolute;
+    bottom: 0;
+}
+
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: white;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+    z-index: 2;
+}
+
+
+/* Weight Card Styles (Unchanged) */
+.weight-card.scale-icon::before {
+    content: '\eb0c';
+    font-family: 'boxicons';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 15rem;
+    color: rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.weight-card p {
+    position: relative;
+    z-index: 1;
+}
+
+/* Hardware Card Styles (Unchanged) */
+.hardware-card.status-ok {
+    background: rgba(46, 204, 113, 0.15);
+    border: 1px solid #2ecc71;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 250px;
+}
+
+.hardware-card.status-ok:hover {
+    background: rgba(46, 204, 113, 0.25);
+}
+
+/* Analytics & Toast (Adjusted for Width) */
+.analytics-box {
+    max-width: 800px; /* Increased max width for the chart */
+    margin: auto;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+}
+
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #e74c3c;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    z-index: 20;
+}
+
+.hidden {
+    display: none;
+}

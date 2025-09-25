@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Dustbin Dashboard</title>
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="animated-bg"></div>
+    <nav class="navbar">
+      <h1 class="logo">♻ Smart Dustbin</h1>
+      <ul class="menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#analytics">Analytics</a></li>
+      </ul>
+    </nav>
+
+    <section id="home" class="section hero">
+      <div class="hero-left">
+        <h2>Smart Dustbin Status</h2>
+        <p>
+          Monitor fill levels, weight, and hardware status in real-time with
+          smooth animations.
+        </p>
+
+        <div class="quick-stats-container">
+          <div class="progress-circle-box">
+            <svg class="progress-ring" width="120" height="120">
+              <circle
+                class="progress-ring-bg"
+                stroke-width="8"
+                cx="60"
+                cy="60"
+                r="52"
+              ></circle>
+              <circle
+                class="progress-ring-fill"
+                id="fill-circle"
+                stroke-width="8"
+                cx="60"
+                cy="60"
+                r="52"
+                style="stroke-dasharray: 326.7; stroke-dashoffset: 326.7"
+              ></circle>
+            </svg>
+            <div class="progress-content">
+              <p class="fill-percent" id="hero-fill-percent">0%</p>
+              <small>Fill Level</small>
+            </div>
+          </div>
+
+          <div class="quick-stats-info">
+            <div class="stat-item">
+              <i class="bx bx-map stat-icon"></i>
+              <span id="loc">Hyderabad, India</span>
+              <small>Location</small>
+            </div>
+            <div class="stat-item">
+              <i class="bx bx-bar-chart-alt-2 stat-icon" id="status-icon"></i>
+              <span id="status">🟢 Empty</span>
+              <small>Status</small>
+            </div>
+            <div class="stat-item">
+              <i class="bx bx-weight stat-icon"></i>
+              <span id="weight">⚖ 0 kg</span>
+              <small>Weight</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="dustbin">
+          <div class="lid"></div>
+          <div class="bin">
+            <div class="papers" id="papers"></div>
+          </div>
+          <div class="shadow"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section dashboard">
+      <h2>Dashboard</h2>
+      <div class="card-container">
+        <div class="card location-card">
+          <h3><i class="bx bx-map"></i> Location</h3>
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.151057951333!2d78.474309!3d17.385044!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb973a2f403fd9%3A0x8f2b0b8bb22d1!2sHyderabad%2C%20Telangana%2C%20India!5e0!3m2!1sen!2sus!4v1695667838573!5m2!1sen!2sus"
+            width="100%"
+            height="200"
+            style="border: 0"
+            allowfullscreen=""
+            loading="lazy"
+          >
+          </iframe>
+        </div>
+        <div class="card fill-card">
+          <h3><i class="bx bx-trash"></i> Fill Level</h3>
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="progress-bar-fill"></div>
+            <p id="status-card" class="progress-text">0%</p>
+          </div>
+        </div>
+        <div class="card weight-card scale-icon">
+          <h3><i class="bx bx-weight"></i> Weight</h3>
+          <p id="weight-card" class="large-value">0 kg</p>
+        </div>
+        <div class="card hardware-card status-ok">
+          <h3><i class="bx bx-error"></i> Hardware</h3>
+          <p id="fault-card" class="large-value">All systems OK ✅</p>
+        </div>
+      </div>
+    </section>
+    <section id="analytics" class="section analytics">
+      <h2>Analytics</h2>
+      <div class="analytics-box">
+        <canvas id="fillChart"></canvas>
+      </div>
+    </section>
+    <div class="toast hidden" id="toast">⚠ Bin is almost full!</div>
+    <script src="script.js"></script>
+  </body>
+</html>
